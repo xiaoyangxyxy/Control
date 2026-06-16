@@ -1,0 +1,25 @@
+import os
+from building import *
+
+objs = []
+cwd  = GetCurrentDir()
+items = os.listdir(cwd)
+migrated_to_libraries = {
+    'CMSIS-Core-latest',
+    'CMSIS-DSP-latest',
+    'stm32h7_hal_driver-latest',
+    'stm32h7_cmsis_driver-latest',
+}
+
+for item in items:
+    if item in migrated_to_libraries:
+        print(f"Skip package migrated to libraries: {item}")
+        continue
+
+    item_path = os.path.join(cwd, item)
+    sconscript_file = os.path.join(item_path, 'SConscript')
+    if os.path.isdir(item_path) and os.path.isfile(sconscript_file):
+        print(f"Executing SConscript: {sconscript_file}")
+        objs = objs + SConscript(sconscript_file)
+
+Return('objs')

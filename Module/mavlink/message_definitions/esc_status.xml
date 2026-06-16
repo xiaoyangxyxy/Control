@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<mavlink>
+    <version>3</version>
+    <dialect>0</dialect>
+
+    <messages>
+        <message id="201" name="ESC_STATUS">
+            <description>8 ESC motor status</description>
+            <field type="uint8_t[8]" name="esc_index">ESC index</field>
+            <field type="float[8]" name="rpm">Motor RPM</field>
+            <field type="float[8]" name="temperature">Motor temperature</field>
+            <field type="float[8]" name="voltage">Motor voltage</field>
+            <field type="float[8]" name="current">Motor current</field>
+            <field type="uint8_t[8]" name="power_pct">Motor power percent</field>
+            <field type="uint32_t[8]" name="error_count">Error count</field>
+        </message>
+    </messages>
+</mavlink>

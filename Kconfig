@@ -1,0 +1,29 @@
+mainmenu "RT-Thread Configuration"
+
+BSP_DIR := .
+
+RTT_DIR := rt-thread
+
+PKGS_DIR := packages
+
+source "$(RTT_DIR)/Kconfig"
+osource "$PKGS_DIR/Kconfig"
+
+menu "BSP Hardware Stack"
+
+rsource "libraries/Kconfig"
+
+if !RT_USING_NANO
+rsource "board/Kconfig"
+endif
+
+endmenu
+
+menu "Robot Application Stack"
+
+if !RT_USING_NANO
+rsource "board/Kconfig_app"
+endif
+
+endmenu
+

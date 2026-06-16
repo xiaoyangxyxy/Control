@@ -1,0 +1,15 @@
+import os
+from building import *
+
+objs = []
+cwd  = GetCurrentDir()
+items = os.listdir(cwd)
+
+for item in items:
+    item_path = os.path.join(cwd, item)
+    sconscript_file = os.path.join(item_path, 'SConscript')
+    if os.path.isdir(item_path) and os.path.isfile(sconscript_file):
+        print(f"Executing SConscript: {sconscript_file}")
+        objs = objs + SConscript(sconscript_file)
+
+Return('objs')

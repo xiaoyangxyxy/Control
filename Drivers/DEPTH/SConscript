@@ -1,0 +1,20 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+from building import *
+import os
+
+cwd = GetCurrentDir()  # 当前 SConscript 所在目录，即 modules/IMU
+group = []
+
+# ms5837
+if GetDepend('DEPTH_MS5837'):
+    ms5837_dir = os.path.join(cwd, 'ms5837')
+    ms5837_src = os.path.join(ms5837_dir, 'ms5837.c')  # 源文件绝对路径
+    group += DefineGroup(
+        'Drivers_DEPTH_MS5837',
+        [ms5837_src],
+        depend=[],                  # 必填，即使没有依赖也要写
+        CPPPATH=[ms5837_dir]      # 头文件在同目录
+    )
+
+Return('group')

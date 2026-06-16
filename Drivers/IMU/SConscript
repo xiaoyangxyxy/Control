@@ -1,0 +1,42 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+from building import *
+import os
+
+cwd = GetCurrentDir()  # 当前 SConscript 所在目录，即 modules/IMU
+group = []
+
+# icm42688
+if GetDepend('IMU_ICM42688'):
+    icm42688_dir = os.path.join(cwd, 'icm42688')
+    icm42688_src = os.path.join(icm42688_dir, 'icm42688.c')  # 源文件绝对路径
+    group += DefineGroup(
+        'Drivers_IMU_ICM42688',
+        [icm42688_src],
+        depend=[],                  # 必填，即使没有依赖也要写
+        CPPPATH=[icm42688_dir]      # 头文件在同目录
+    )
+
+# mpu6050
+if GetDepend('IMU_MPU6050'):
+    mpu6050_dir = os.path.join(cwd, 'mpu6050')
+    mpu6050_src = os.path.join(mpu6050_dir, 'mpu6050_driver.c')
+    group += DefineGroup(
+        'Drivers_IMU_MPU6050',
+        [mpu6050_src],
+        depend=[],
+        CPPPATH=[mpu6050_dir]
+    )
+
+# bmi088
+if GetDepend('IMU_BMI088'):
+    bmi088_dir = os.path.join(cwd, 'bmi088')
+    bmi088_src = os.path.join(bmi088_dir, 'bmi088_driver.c')
+    group += DefineGroup(
+        'Drivers_IMU_BMI088',
+        [bmi088_src],
+        depend=[],
+        CPPPATH=[bmi088_dir]
+    )
+
+Return('group')

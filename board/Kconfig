@@ -1,0 +1,332 @@
+menu "Hardware Drivers Config"
+
+config SOC_STM32H743II
+    bool
+    select SOC_SERIES_STM32H7
+    select RT_USING_COMPONENTS_INIT
+    select RT_USING_USER_MAIN
+    default y
+
+menu "Onboard Peripheral Drivers"
+
+endmenu
+
+endmenu
+
+menu "On-chip Peripheral Drivers"
+
+    config BSP_USING_GPIO
+        bool "Enable GPIO"
+        select RT_USING_PIN
+        default y
+
+    menuconfig BSP_USING_UART
+        bool "Enable UART"
+        default y
+        select RT_USING_SERIAL
+        if BSP_USING_UART
+            config BSP_STM32_UART_V1_TX_TIMEOUT
+                int "UART TX timeout"
+                default 2000
+                depends on RT_USING_SERIAL_V1
+                
+            config BSP_USING_UART1
+                bool "Enable UART1"
+                default y
+
+            config BSP_USING_UART2
+                        bool "Enable UART2"
+                        default y
+        endif
+
+    config BSP_USING_MPU
+        bool "Enable MPU"
+        select RT_USING_MPU
+        default y
+
+    config BSP_USING_ON_CHIP_FLASH
+            bool "Enable ON CHIP FLASH"
+            default y
+
+    config BSP_USING_QSPI
+            bool "Enable QSPI"
+            default y
+    menuconfig BSP_USING_SPI
+        bool "ENABLE SPI"
+        default y
+        select RT_USING_SPI
+        if BSP_USING_SPI
+            config BSP_USING_SPI1
+                bool "SPI1 ENABLE"
+           if BSP_USING_SPI1
+                config BSP_SPI1_RX_USING_DMA
+                    bool "Enable SPI1 RX DMA"
+                config BSP_SPI1_TX_USING_DMA
+                    bool "Enable SPI1 TX DMA"
+            endif
+            config BSP_USING_SPI2
+               bool "SPI2 ENABLE"
+               if BSP_USING_SPI2
+                    config BSP_SPI2_RX_USING_DMA
+                        bool "Enable SPI2 RX DMA"
+                    config BSP_SPI2_TX_USING_DMA
+                        bool "Enable SPI2 TX DMA"
+               endif
+            config BSP_USING_SPI3
+               bool "SPI3 ENABLE"
+               if BSP_USING_SPI3
+                    config BSP_SPI3_RX_USING_DMA
+                        bool "Enable SPI3 RX DMA"
+                    config BSP_SPI3_TX_USING_DMA
+                        bool "Enable SPI3 TX DMA"
+               endif
+            config BSP_USING_SPI4
+               bool "SPI4 ENABLE"
+               if BSP_USING_SPI4
+                    config BSP_SPI4_RX_USING_DMA
+                        bool "Enable SPI4 RX DMA"
+                    config BSP_SPI4_TX_USING_DMA
+                        bool "Enable SPI3 TX DMA"
+               endif
+        endif
+
+        if BSP_USING_SPI || BSP_USING_QSPI
+            config BSP_USING_SPI_DEVICE
+                bool "ENABLE SPI DEVICE"
+                default y
+            if BSP_USING_SPI_DEVICE
+                menuconfig BSP_SPI_DEVICE0
+                    bool "Enable SPI Device 0"
+                    default y
+                if BSP_SPI_DEVICE0
+                    config BSP_SPI_DEVICE0_BUS_NAME
+                        string "Bus Name"
+                        default "spi1"
+                    config BSP_SPI_DEVICE0_CS
+                        int "CS Pin (0~176)"
+                        default 4
+                    config BSP_SPI_DEVICE0_NAME
+                        string "Device Name"
+                        default "spi10"
+                    config BSP_SPI_DEVICE0_QSPI_MODE
+                        int "Enable QSPI (0=SPI, 1=QSPI)"
+                        default 0
+                endif
+
+                menuconfig BSP_SPI_DEVICE1
+                    bool "Enable SPI Device 1"
+                    default n
+                if BSP_SPI_DEVICE1
+                    config BSP_SPI_DEVICE1_BUS_NAME
+                        string "Bus Name"
+                        default "spi1"
+                    config BSP_SPI_DEVICE1_CS
+                        int "CS Pin (0~176)"
+                        default 5
+                    config BSP_SPI_DEVICE1_NAME
+                        string "Device Name"
+                        default "spi11"
+                    config BSP_SPI_DEVICE1_QSPI_MODE
+                        int "Enable QSPI (0=SPI, 1=QSPI)"
+                        default 0
+                endif
+
+                menuconfig BSP_SPI_DEVICE2
+                    bool "Enable SPI Device 2"
+                    default n
+                if BSP_SPI_DEVICE2
+                    config BSP_SPI_DEVICE2_BUS_NAME
+                        string "Bus Name"
+                        default "spi1"
+                    config BSP_SPI_DEVICE2_CS
+                        int "CS Pin (0~176)"
+                        default 6
+                    config BSP_SPI_DEVICE2_NAME
+                        string "Device Name"
+                        default "spi12"
+                    config BSP_SPI_DEVICE2_QSPI_MODE
+                        int "Enable QSPI (0=SPI, 1=QSPI)"
+                        default 0
+                endif
+
+                menuconfig BSP_SPI_DEVICE3
+                    bool "Enable SPI Device 3"
+                    default n
+                if BSP_SPI_DEVICE3
+                    config BSP_SPI_DEVICE3_BUS_NAME
+                        string "Bus Name"
+                        default "spi1"
+                    config BSP_SPI_DEVICE3_CS
+                        int "CS Pin (0~176)"
+                        default 7
+                    config BSP_SPI_DEVICE3_NAME
+                        string "Device Name"
+                        default "spi13"
+                    config BSP_SPI_DEVICE3_QSPI_MODE
+                        int "Enable QSPI (0=SPI, 1=QSPI)"
+                        default 0
+                endif
+
+                menuconfig BSP_SPI_DEVICE4
+                    bool "Enable SPI Device 4"
+                    default n
+                if BSP_SPI_DEVICE4
+                    config BSP_SPI_DEVICE4_BUS_NAME
+                        string "Bus Name"
+                        default "spi1"
+                    config BSP_SPI_DEVICE4_CS
+                        int "CS Pin (0~176)"
+                        default 8
+                    config BSP_SPI_DEVICE4_NAME
+                        string "Device Name"
+                        default "spi14"
+                    config BSP_SPI_DEVICE4_QSPI_MODE
+                        int "Enable QSPI (0=SPI, 1=QSPI)"
+                        default 0
+                endif
+            endif
+
+
+        endif  # BSP_USING_SPI
+
+    menuconfig BSP_USING_FDCAN
+        bool "Enable FDCAN"
+        default n
+        select RT_USING_CAN
+        select RT_CAN_USING_CANFD
+        if BSP_USING_FDCAN
+            config BSP_USING_FDCAN1
+                bool "Enable FDCAN1"
+                default y
+            config BSP_USING_FDCAN2
+                bool "Enable FDCAN2"
+                default n
+        endif
+
+
+    menuconfig BSP_USING_HARD_I2C
+            bool "Enable HARD I2C"
+            default n
+            select RT_USING_I2C
+            if BSP_USING_HARD_I2C
+                config BSP_USING_HARD_I2C1
+                    bool "Enable I2C1"
+                    default n
+                config BSP_USING_HARD_I2C2
+                    bool "Enable I2C2"
+                    default n
+                config BSP_USING_HARD_I2C3
+                    bool "Enable I2C3"
+                    default n
+                config BSP_USING_HARD_I2C4
+                    bool "Enable I2C4"
+                    default n
+            endif
+
+
+    menuconfig BSP_USING_ETH
+        bool "Enable ETH"
+        default y
+        select RT_USING_ETH
+
+    if BSP_USING_ETH
+    config BSP_ETH_RESET_PIN
+        int "ETH reset pin num"
+        default 0
+    endif
+
+    menu "PWM Configuration"
+
+    config BSP_USING_PWM
+        bool "Enable PWM"
+        select RT_USING_PWM
+        default n
+        help
+            Enable PWM driver support.
+
+    if BSP_USING_PWM
+
+    config BSP_USING_PWM1
+        bool "Enable PWM1 (TIM1)"
+        default n
+
+    config BSP_USING_PWM2
+        bool "Enable PWM2 (TIM2)"
+        default n
+
+    config BSP_USING_PWM3
+        bool "Enable PWM3 (TIM3)"
+        default n
+
+    config BSP_USING_PWM4
+        bool "Enable PWM4 (TIM4)"
+        default n
+
+    config BSP_USING_PWM5
+        bool "Enable PWM5 (TIM5)"
+        default n
+
+    config BSP_USING_PWM6
+        bool "Enable PWM6 (TIM6)"
+        default n
+
+    config BSP_USING_PWM7
+        bool "Enable PWM7 (TIM7)"
+        default n
+
+    config BSP_USING_PWM8
+        bool "Enable PWM8 (TIM8)"
+        default n
+
+    config BSP_USING_PWM9
+        bool "Enable PWM9 (TIM9)"
+        default n
+
+    config BSP_USING_PWM10
+        bool "Enable PWM10 (TIM10)"
+        default n
+
+    config BSP_USING_PWM11
+        bool "Enable PWM11 (TIM11)"
+        default n
+
+    config BSP_USING_PWM12
+        bool "Enable PWM12 (TIM12)"
+        default n
+
+    config BSP_USING_PWM13
+        bool "Enable PWM13 (TIM13)"
+        default n
+        help
+            Enable PWM13 device (TIM13). Automatically enables channel 1.
+
+    config BSP_USING_PWM13_CH1
+        bool "Enable PWM13 Channel 1"
+        depends on BSP_USING_PWM13
+        default n
+
+    config BSP_USING_PWM14
+        bool "Enable PWM14 (TIM14)"
+        default n
+
+    config BSP_USING_PWM15
+        bool "Enable PWM15 (TIM15)"
+        default n
+
+    config BSP_USING_PWM16
+        bool "Enable PWM16 (TIM16)"
+        default n
+
+    config BSP_USING_PWM17
+        bool "Enable PWM17 (TIM17)"
+        default n
+
+    endif # BSP_USING_PWM
+
+    endmenu
+
+
+    source "$(BSP_DIR)/libraries/HAL_Drivers/drivers/Kconfig"
+
+endmenu
+

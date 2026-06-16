@@ -1,0 +1,20 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+from building import *
+import os
+
+cwd = GetCurrentDir()  # 当前 SConscript 所在目录，即 modules/IMU
+group = []
+
+# 将当前目录加入头文件路径
+common_cpppath = [cwd]
+
+# 添加 dev_imu.c
+dev_mag_src = os.path.join(cwd, 'dev_mag.c')
+if os.path.exists(dev_mag_src):
+    group += DefineGroup(
+        'HAL_MAG_DEV',
+        [dev_mag_src],
+        depend=[],              # 没有依赖
+        CPPPATH=common_cpppath
+    )

@@ -1,0 +1,52 @@
+[
+ {
+  "name": "WEBCLIENT",
+  "path": "/packages/iot/webclient",
+  "ver": "v2.2.0"
+ },
+ {
+  "name": "OTA_DOWNLOADER",
+  "path": "/packages/iot/ota_downloader",
+  "ver": "v1.0.0"
+ },
+ {
+  "name": "AGILE_TELNET",
+  "path": "/packages/iot/agile_telnet",
+  "ver": "v2.0.3"
+ },
+ {
+  "name": "EASYFLASH",
+  "path": "/packages/tools/EasyFlash",
+  "ver": "v4.1.0"
+ },
+ {
+  "name": "CMSIS_CORE",
+  "path": "/packages/system/CMSIS/CMSIS-Core",
+  "ver": "latest"
+ },
+ {
+  "name": "STM32H7_HAL_DRIVER",
+  "path": "/packages/peripherals/hal-sdk/stm32/stm32h7_hal_driver",
+  "ver": "latest"
+ },
+ {
+  "name": "STM32H7_CMSIS_DRIVER",
+  "path": "/packages/peripherals/hal-sdk/stm32/stm32h7_cmsis_driver",
+  "ver": "latest"
+ },
+ {
+  "name": "I2C_TOOLS",
+  "path": "/packages/peripherals/i2c-tools",
+  "ver": "latest"
+ },
+ {
+  "name": "AGILE_CONSOLE",
+  "path": "/packages/peripherals/agile_console",
+  "ver": "latest"
+ },
+ {
+  "name": "CMSIS_DSP",
+  "path": "/packages/signalprocess/CMSIS-DSP",
+  "ver": "latest"
+ }
+]

@@ -1,0 +1,8 @@
+//
+// Created by PC on 2025/11/25.
+//
+
+#ifndef RTTHREAD_SENSOR_SENSOR_H
+#define RTTHREAD_SENSOR_SENSOR_H
+
+#endif //RTTHREAD_SENSOR_SENSOR_H

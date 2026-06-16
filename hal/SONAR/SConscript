@@ -1,0 +1,22 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+from building import *
+import os
+
+cwd = GetCurrentDir()  # 当前 SConscript 所在目录
+group = []
+
+# 将当前目录加入头文件路径
+common_cpppath = [cwd]
+
+# 添加 sonar.c
+dev_sonar_src = os.path.join(cwd, 'dev_sonar.c')
+if os.path.exists(dev_sonar_src):
+    group += DefineGroup(
+        'HAL_SONAR_DEV',
+        [dev_sonar_src],
+        depend=[],
+        CPPPATH=common_cpppath
+    )
+
+Return('group')

@@ -1,0 +1,20 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+from building import *
+import os
+
+cwd = GetCurrentDir()  # 当前 SConscript 所在目录，即 modules/MAG
+group = []
+
+# ist8310
+if GetDepend('MAG_IST8310'):
+    ist8310_dir = os.path.join(cwd, 'ist8310')
+    ist8310_src = os.path.join(ist8310_dir, 'ist8310.c')  # 源文件绝对路径
+    group += DefineGroup(
+        'Drivers_MAG_IST8310',
+        [ist8310_src],
+        depend=[],                  # 必填，即使没有依赖也要写
+        CPPPATH=[ist8310_dir]      # 头文件在同目录
+    )
+
+Return('group')

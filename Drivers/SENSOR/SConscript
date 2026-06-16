@@ -1,0 +1,27 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+from building import *
+import os
+
+cwd = GetCurrentDir()  # 当前 SConscript 所在目录，即 modules/IMU
+group = []
+
+ina226_dir = os.path.join(cwd, 'ina226')
+ina226_src = os.path.join(ina226_dir, 'ina226.c')  # 源文件绝对路径
+group += DefineGroup(
+    'Drivers_Sensor_INA226',
+    [ina226_src],
+    depend=[],                  # 必填，即使没有依赖也要写
+    CPPPATH=[ina226_dir]      # 头文件在同目录
+)
+
+sht30_dir = os.path.join(cwd, 'sht30')
+sht30_src = os.path.join(sht30_dir, 'sht30.c')
+group += DefineGroup(
+    'Drivers_Sensor_SHT30',
+    [sht30_src],
+    depend=[],
+    CPPPATH=[sht30_dir]
+)
+
+Return('group')

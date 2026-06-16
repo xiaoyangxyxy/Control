@@ -1,0 +1,18 @@
+import os
+from building import *
+Import('rtconfig')
+
+cwd = GetCurrentDir()
+
+# 固定使用 standard 方言
+dialect = 'standard'
+
+src = []
+
+# include 路径
+path = [cwd, os.path.join(cwd, dialect)]
+
+# 定义构建组，depend 传空列表表示没有依赖
+group = DefineGroup('mavlink', src, depend=[], CPPPATH=path)
+
+Return('group')

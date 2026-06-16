@@ -1,0 +1,213 @@
+config SOC_FAMILY_STM32
+    bool
+
+config SOC_SERIES_STM32F0
+    bool
+    select ARCH_ARM_CORTEX_M0
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32F0_HAL_DRIVER
+
+config SOC_SERIES_STM32F1
+    bool
+    select ARCH_ARM_CORTEX_M3
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32F1_HAL_DRIVER
+
+config SOC_SERIES_STM32F2
+    bool
+    select ARCH_ARM_CORTEX_M3
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32F2_HAL_DRIVER
+
+config SOC_SERIES_STM32F3
+    bool
+    select ARCH_ARM_CORTEX_M4
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32F3_HAL_DRIVER
+
+config SOC_SERIES_STM32F4
+    bool
+    select ARCH_ARM_CORTEX_M4
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32F4_HAL_DRIVER
+
+config SOC_SERIES_STM32F7
+    bool
+    select ARCH_ARM_CORTEX_M7
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32F7_HAL_DRIVER
+
+config SOC_SERIES_STM32L0
+    bool
+    select ARCH_ARM_CORTEX_M0
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32L0_HAL_DRIVER
+
+config SOC_SERIES_STM32L1
+    bool
+    select ARCH_ARM_CORTEX_M3
+    select SOC_FAMILY_STM32
+
+config SOC_SERIES_STM32L4
+    bool
+    select ARCH_ARM_CORTEX_M4
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32L4_HAL_DRIVER
+
+config SOC_SERIES_STM32L5
+    bool
+    select ARCH_ARM_CORTEX_M33
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32L5_HAL_DRIVER
+
+config SOC_SERIES_STM32G0
+    bool
+    select ARCH_ARM_CORTEX_M0
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32G0_HAL_DRIVER
+
+config SOC_SERIES_STM32G4
+    bool
+    select ARCH_ARM_CORTEX_M4
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32G4_HAL_DRIVER
+
+config SOC_SERIES_STM32H7
+    bool
+    select ARCH_ARM_CORTEX_M7
+    select SOC_FAMILY_STM32
+    select BSP_USING_LOCAL_STM32H7_HAL_DRIVER
+    select BSP_USING_LOCAL_STM32H7_CMSIS_DRIVER
+    select BSP_USING_LOCAL_CMSIS_CORE
+
+config SOC_SERIES_STM32H7RS
+    bool
+    select ARCH_ARM_CORTEX_M7
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32H7RS_HAL_DRIVER
+
+config SOC_SERIES_STM32U5
+    bool
+    select ARCH_ARM_CORTEX_M33
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32U5_HAL_DRIVER
+
+config SOC_SERIES_STM32H5
+    bool
+    select ARCH_ARM_CORTEX_M33
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32H5_HAL_DRIVER
+
+config SOC_SERIES_STM32MP1
+    bool
+    select ARCH_ARM_CORTEX_M4
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32MP1_M4_HAL_DRIVER
+
+config SOC_SERIES_STM32WL
+    bool
+    select ARCH_ARM_CORTEX_M4
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32WL_HAL_DRIVER
+
+config SOC_SERIES_STM32WB
+    bool
+    select ARCH_ARM_CORTEX_M4
+    select SOC_FAMILY_STM32
+    select PKG_USING_STM32WB_HAL_DRIVER
+
+config BOARD_SERIES_STM32_NUCLEO_32
+    bool
+
+config BOARD_SERIES_STM32_NUCLEO_64
+    bool
+
+config BOARD_SERIES_STM32_NUCLEO_144
+    bool
+
+menu "Local third-party libraries"
+
+config BSP_USING_LOCAL_CMSIS_CORE
+    bool "Use local CMSIS-Core (libraries/CMSIS-Core)"
+    default y if SOC_SERIES_STM32H7
+    help
+        Use the copied CMSIS-Core sources from libraries/CMSIS-Core.
+
+menuconfig BSP_USING_LOCAL_CMSIS_DSP
+    bool "Use local CMSIS-DSP (libraries/CMSIS-DSP)"
+    default y if SOC_SERIES_STM32H7
+    select BSP_USING_LOCAL_CMSIS_CORE
+
+if BSP_USING_LOCAL_CMSIS_DSP
+    config BSP_CMSIS_DSP_BASIC_MATH_FUNCTIONS
+        bool "Enable BasicMathFunctions"
+        default n
+
+    config BSP_CMSIS_DSP_BAYES_FUNCTIONS
+        bool "Enable BayesFunctions"
+        default n
+
+    config BSP_CMSIS_DSP_COMMON_TABLES
+        bool "Enable CommonTables"
+        default y
+
+    config BSP_CMSIS_DSP_COMPLEX_MATH_FUNCTIONS
+        bool "Enable ComplexMathFunctions"
+        default n
+
+    config BSP_CMSIS_DSP_CONTROLLER_FUNCTIONS
+        bool "Enable ControllerFunctions"
+        default n
+
+    config BSP_CMSIS_DSP_DISTANCE_FUNCTIONS
+        bool "Enable DistanceFunctions"
+        default n
+
+    config BSP_CMSIS_DSP_FAST_MATH_FUNCTIONS
+        bool "Enable FastMathFunctions"
+        default y
+
+    config BSP_CMSIS_DSP_FILTERING_FUNCTIONS
+        bool "Enable FilteringFunctions"
+        default n
+
+    config BSP_CMSIS_DSP_INTERPOLATION_FUNCTIONS
+        bool "Enable InterpolationFunctions"
+        default n
+
+    config BSP_CMSIS_DSP_MATRIX_FUNCTIONS
+        bool "Enable MatrixFunctions"
+        default n
+
+    config BSP_CMSIS_DSP_QUATERNION_MATH_FUNCTIONS
+        bool "Enable QuaternionMathFunctions"
+        default n
+
+    config BSP_CMSIS_DSP_STATISTICS_FUNCTIONS
+        bool "Enable StatisticsFunctions"
+        default n
+
+    config BSP_CMSIS_DSP_SUPPORT_FUNCTIONS
+        bool "Enable SupportFunctions"
+        default n
+
+    config BSP_CMSIS_DSP_SVM_FUNCTIONS
+        bool "Enable SVMFunctions"
+        default n
+
+    config BSP_CMSIS_DSP_TRANSFORM_FUNCTIONS
+        bool "Enable TransformFunctions"
+        default n
+endif
+
+config BSP_USING_LOCAL_STM32H7_HAL_DRIVER
+    bool "Use local STM32H7 HAL Driver (libraries/STM32H7_HAL_Driver)"
+    default y if SOC_SERIES_STM32H7
+
+config BSP_USING_LOCAL_STM32H7_CMSIS_DRIVER
+    bool "Use local STM32H7 CMSIS Driver (libraries/STM32H7_CMSIS_Driver)"
+    default y if SOC_SERIES_STM32H7
+    select BSP_USING_LOCAL_CMSIS_CORE
+
+endmenu
+

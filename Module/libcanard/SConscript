@@ -1,0 +1,16 @@
+from building import *
+
+cwd = GetCurrentDir()
+
+# 匹配当前目录及所有子目录中的 .c 文件
+src = Glob('*.c')
+
+# 头文件路径也可以递归添加（用于 Include）
+inc = [cwd]
+
+for root, dirs, files in os.walk(cwd):
+    inc.append(root)
+
+group = DefineGroup('Module_libcanard', src, depend=[''], CPPPATH=inc)
+
+Return('group')

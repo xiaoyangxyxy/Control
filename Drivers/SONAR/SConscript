@@ -1,0 +1,20 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+from building import *
+import os
+
+cwd = GetCurrentDir()  # 当前 SConscript 所在目录，即 modules/MAG
+group = []
+
+# sf0012
+if GetDepend('SONAR_SF0012'):
+    sf0012_dir = os.path.join(cwd, 'sf0012')
+    sf0012_src = os.path.join(sf0012_dir, 'sf0012.c')  # 源文件绝对路径
+    group += DefineGroup(
+        'Drivers_SONAR_SF0012',
+        [sf0012_src],
+        depend=[],                  # 必填，即使没有依赖也要写
+        CPPPATH=[sf0012_dir]      # 头文件在同目录
+    )
+
+Return('group')

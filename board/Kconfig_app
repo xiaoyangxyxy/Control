@@ -1,0 +1,284 @@
+menu "Board extended module Drivers"
+
+menuconfig HAL_IMU
+    bool "Enable IMU module"
+    default n
+    help
+      Enable IMU support. You can select the IMU type, SPI device,
+      and optionally enable temperature stabilization with a PWM-controlled heater.
+
+if HAL_IMU
+
+    choice
+        prompt "Select IMU device type"
+        default IMU_ICM42688
+
+        config IMU_ICM42688
+            bool "ICM42688"
+
+        config IMU_MPU6050
+            bool "MPU6050"
+
+        config IMU_BMI088
+            bool "BMI088"
+    endchoice
+
+    config IMU_SPI_NAME
+        string "SPI device name"
+        default "spi10"
+        help
+          Specify the SPI device name connected to the IMU sensor.
+          Example: spi10, spi1, spi2, etc.
+
+    config IMU_PWM_HEATER_ENABLE
+        bool "Enable IMU heater (PWM control)"
+        default n
+        help
+          Enable external heater controlled by PWM for IMU temperature stabilization.
+
+    if IMU_PWM_HEATER_ENABLE
+
+        config IMU_PWM_NAME
+            string "PWM device name for heater"
+            default "pwm3"
+            help
+              Specify the PWM device name used for IMU heating control.
+              Example: pwm0, pwm1, pwm2, etc.
+
+        config IMU_TARGET_TEMPERATURE
+            int "Target temperature for IMU heater (degC)"
+            default 35
+            help
+              Set the target temperature for IMU stabilization using the PWM heater.
+
+        menu "IMU Heater PID Parameters"
+
+            config IMU_PID_KP
+                int "Proportional gain (Kp)"
+                default 1.0
+                help
+                  Proportional coefficient for the IMU heater PID controller.
+
+            config IMU_PID_KI
+                int "Integral gain (Ki)"
+                default 0.1
+                help
+                  Integral coefficient for the IMU heater PID controller.
+
+            config IMU_PID_KD
+                int "Derivative gain (Kd)"
+                default 0.05
+                help
+                  Derivative coefficient for the IMU heater PID controller.
+
+        endmenu
+
+    endif # IMU_PWM_HEATER_ENABLE
+
+endif # HAL_IMU
+
+
+config HAL_MAG
+    bool "Enable MAG module"
+    default n
+    help
+      Enable MAG support. You can select MAG type and the I2C device used.
+
+    if HAL_MAG
+
+        choice
+            prompt "Select MAG device"
+            default MAG_IST8310
+
+        config MAG_IST8310
+            bool "IST8310"
+
+        config MAG_AK8963
+            bool "AK8963"
+
+        config MAG_QMC5883
+            bool "QMC5883"
+
+        config MAG_HMC5883
+            bool "HMC5883"
+        endchoice
+
+        config MAG_I2C_NAME
+            string "I2C device name"
+            default "i2c4"
+            help
+              Enter the I2C device name for the selected MAG, e.g., i2c1, i2c2.
+
+    endif # MODULES_MAG
+
+config HAL_DEPTH
+    bool "Enable DEPTH module"
+    default n
+    help
+      Enable DEPTH support. You can select DEPTH type and the I2C device used.
+
+    if HAL_DEPTH
+
+        choice
+            prompt "Select DEPTH device"
+            default DEPTH_MS5837
+
+        config DEPTH_MS5837
+            bool "MS5837"
+        endchoice
+
+        config DEPTH_I2C_NAME
+            string "I2C device name"
+            default "i2c2"
+            help
+              Enter the I2C device name for the selected DEPTH, e.g., i2c1, i2c2.
+
+    endif # MODULES_MAG
+
+config HAL_SENSOR
+    bool "Enable SENSOR module"
+    default n
+    help
+      Enable DEPTH support. You can select SENSOR type and the I2C device used.
+
+    if HAL_SENSOR
+
+        choice
+            prompt "Select SENSOR device"
+            default SENSOR_INA226
+
+        config SENSOR_INS266
+            bool "INA226"
+        endchoice
+
+        config SENSOR_I2C_NAME
+            string "I2C device name"
+            default "i2c2"
+            help
+              Enter the I2C device name for the selected DEPTH, e.g., i2c1, i2c2.
+
+    endif # MODULES_SENSOR
+
+config HAL_SONAR
+    bool "Enable SONAR module"
+    default n
+    help
+      Enable SONAR support. You can select SONAR type and the UART device used.
+
+    if HAL_SONAR
+
+        choice
+            prompt "Select SONAR device"
+            default SONAR_SF0012
+
+        config SONAR_SF0012
+            bool "SF0012"
+        endchoice
+
+        config SONAR_UART_NAME
+            string "UART device name"
+            default "uart2"
+            help
+              Enter the UART device name for the selected SONAR, e.g., uart1, uart2.
+    endif # MODULES_SONAR
+
+config HAL_MOTOR
+    bool "Enable MOTOR module"
+    default n
+    help
+      Enable MOTOR support. You can select MOTOR type and the FDCAN/DroneCAN device used.
+
+if HAL_MOTOR
+
+choice
+    prompt "Select MOTOR device"
+    default MOTOR_DRONECAN_ESC
+
+config MOTOR_PWM
+    bool "PWM"
+    help
+      Use PWM signal to control ESC.
+
+config MOTOR_DRONECAN_ESC
+    bool "DRONECAN_ESC"
+    help
+      Use DroneCAN protocol ESC.
+
+config MOTOR_FDCAN_MOTOR
+    bool "FDCAN_MOTOR"
+    help
+      Use direct FDCAN communication to control motor.
+endchoice
+
+if MOTOR_DRONECAN_ESC
+menu "DroneCAN ESC Configuration"
+
+config HAL_Dronecan
+    bool "Enable DroneCAN protocol stack"
+    default y
+    help
+      Enable DroneCAN protocol stack.
+
+config DRONECAN_FDCAN_NAME
+    string "FDCAN device name"
+    default "fdcan1"
+    help
+      Enter the CAN device name for the DroneCAN ESC, e.g., fdcan1, fdcan2.
+
+endmenu
+endif
+
+if MOTOR_FDCAN_MOTOR
+menu "FDCAN Motor Configuration"
+
+config HAL_FDCAN
+    bool "Enable FDCAN Motor driver"
+    default y
+    help
+      Enable direct FDCAN motor communication driver (non-DroneCAN protocol).
+
+config FDCAN_MOTOR_DEV_NAME
+    string "FDCAN device name"
+    default "fdcan1"
+    help
+      Enter the CAN device name for FDCAN motor control, e.g., fdcan1, fdcan2.
+
+endmenu
+endif
+
+endif # HAL_MOTOR
+
+endmenu
+
+menu "Robot Target"
+    config TARGET_FOR_PIPE_ROBOT
+        bool "Target for PIPE Robot"
+        default n
+        help
+          Enable this option to build the firmware for PIPE Robot.
+
+    config MAVLINK_HOST
+        string "MAVLINK HOST"
+        default "192.168.2.1"
+        depends on TARGET_FOR_PIPE_ROBOT
+        help
+            Set the MAVLINK HOST IP address.
+
+    config MAVLINK_PORT
+        int "MAVLINK PORT"
+        default 14550
+        depends on TARGET_FOR_PIPE_ROBOT
+        help
+            Set the MAVLINK PORT number.
+
+    config MAVLINK_ID
+        int "MAVLINK SYSTEM ID"
+        default 1
+        depends on TARGET_FOR_PIPE_ROBOT
+        help
+            Set the MAVLINK SYSTEM ID.
+
+endmenu
+
+
+

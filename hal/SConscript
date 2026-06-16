@@ -1,0 +1,64 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+from building import *
+import os
+
+cwd = GetCurrentDir()
+group = []
+
+# 检查是否启用 IMU 模块
+if GetDepend('HAL_IMU'):
+    imu_sconscript = os.path.join(cwd, 'IMU', 'SConscript')
+    if os.path.exists(imu_sconscript):
+        imu_group = SConscript(imu_sconscript, exports=['RTT_ROOT', 'rtconfig'])
+        if imu_group:
+            group += imu_group
+
+# 添加 Systick 模块
+systick_sconscript = os.path.join(cwd, 'Systick', 'SConscript')
+if os.path.exists(systick_sconscript):
+    systick_group = SConscript(systick_sconscript, exports=['RTT_ROOT', 'rtconfig'])
+    if systick_group:
+        group += systick_group
+
+# 添加 MAG 模块
+if GetDepend('HAL_MAG'):
+    mag_sconscript = os.path.join(cwd, 'MAG', 'SConscript')
+    if os.path.exists(mag_sconscript):
+       mag_group = SConscript(mag_sconscript, exports=['RTT_ROOT', 'rtconfig'])
+       if mag_group:
+            group += mag_group
+
+# 添加 DEPTH 模块
+if GetDepend('HAL_DEPTH'):
+    depth_sconscript = os.path.join(cwd, 'Depth', 'SConscript')
+    if os.path.exists(depth_sconscript):
+      depth_group = SConscript(depth_sconscript, exports=['RTT_ROOT', 'rtconfig'])
+      if depth_group:
+        group += depth_group
+
+# 添加 SONAR 模块
+if GetDepend('HAL_SONAR'):
+    sonar_sconscript = os.path.join(cwd, 'SONAR', 'SConscript')
+    if os.path.exists(sonar_sconscript):
+      sonar_group = SConscript(sonar_sconscript, exports=['RTT_ROOT', 'rtconfig'])
+      if sonar_group:
+        group += sonar_group
+
+# 添加 SENSOR 模块
+if GetDepend('HAL_SENSOR'):
+    sensor_sconscript = os.path.join(cwd, 'SENSOR', 'SConscript')
+    if os.path.exists(sensor_sconscript):
+        sensor_group = SConscript(sensor_sconscript, exports=['RTT_ROOT', 'rtconfig'])
+        if sensor_group:
+            group += sensor_group
+
+# 添加 MOTOR 模块
+if GetDepend('HAL_MOTOR'):
+    motor_sconscript = os.path.join(cwd, 'MOTOR', 'SConscript')
+    if os.path.exists(motor_sconscript):
+        motor_group = SConscript(motor_sconscript, exports=['RTT_ROOT', 'rtconfig'])
+        if motor_group:
+            group += motor_group
+
+Return('group')

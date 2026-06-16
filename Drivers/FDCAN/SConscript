@@ -1,0 +1,23 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+from building import *
+import os
+
+cwd = GetCurrentDir()  # 当前 SConscript 所在目录，即 modules/IMU
+group = []
+
+# 1. FDCAN 主模块，只加 fdcan.c
+fdcan_src = [os.path.join(cwd, 'fdcan.c')]
+group = DefineGroup(
+    'Drivers_FDCAN',
+    fdcan_src,
+    depend=[],
+    CPPPATH=[cwd]
+)
+
+if GetDepend('MOTOR_FDCAN_MOTOR'):
+    fdcan_motor_dir = os.path.join(cwd, 'fdcan_motor')
+    SConscript(os.path.join(fdcan_motor_dir, 'SConscript'))
+
+
+Return('group')

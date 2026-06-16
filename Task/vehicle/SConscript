@@ -1,0 +1,52 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+from building import *
+import os
+
+cwd = GetCurrentDir()  # 当前 SConscript 所在目录，即 modules/IMU
+group = []
+
+import os
+
+if GetDepend('TARGET_FOR_PIPE_ROBOT'):
+    pipe_robot_dir = os.path.join(cwd, 'Pipe_robot')
+    # 确保目录存在
+    if not os.path.isdir(pipe_robot_dir):
+        raise RuntimeError(f"{pipe_robot_dir} 不存在")
+
+    # 获取所有 .c 文件
+    pipe_robot_src = [os.path.join(pipe_robot_dir, f) for f in os.listdir(pipe_robot_dir) if f.endswith('.c')]
+    if not pipe_robot_src:
+        raise RuntimeError(f"{pipe_robot_dir} 下没有 .c 文件")
+
+    group += DefineGroup(
+        'TASK_vehicle',
+        pipe_robot_src,
+        depend=[],
+        CPPPATH=[pipe_robot_dir]
+    )
+
+
+# # mpu6050
+# if GetDepend('IMU_MPU6050'):
+#     mpu6050_dir = os.path.join(cwd, 'mpu6050')
+#     mpu6050_src = os.path.join(mpu6050_dir, 'mpu6050_driver.c')
+#     group += DefineGroup(
+#         'Drivers_IMU_MPU6050',
+#         [mpu6050_src],
+#         depend=[],
+#         CPPPATH=[mpu6050_dir]
+#     )
+#
+# # bmi088
+# if GetDepend('IMU_BMI088'):
+#     bmi088_dir = os.path.join(cwd, 'bmi088')
+#     bmi088_src = os.path.join(bmi088_dir, 'bmi088_driver.c')
+#     group += DefineGroup(
+#         'Drivers_IMU_BMI088',
+#         [bmi088_src],
+#         depend=[],
+#         CPPPATH=[bmi088_dir]
+#     )
+
+Return('group')

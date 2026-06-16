@@ -1,0 +1,70 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+from building import *
+import os
+
+cwd = GetCurrentDir()
+group = []
+
+# 检查是否启用 IMU 模块
+if GetDepend('HAL_IMU'):
+    imu_sconscript = os.path.join(cwd, 'IMU', 'SConscript')
+    if os.path.exists(imu_sconscript):
+        imu_group = SConscript(imu_sconscript, exports=['RTT_ROOT', 'rtconfig'])
+        if imu_group:
+            group += imu_group
+
+
+# 检查是否启用 IMU 模块
+if GetDepend('HAL_MAG'):
+    mag_sconscript = os.path.join(cwd, 'MAG', 'SConscript')
+    if os.path.exists(mag_sconscript):
+        mag_group = SConscript(mag_sconscript, exports=['RTT_ROOT', 'rtconfig'])
+        if mag_group:
+            group += mag_group
+
+# 检查是否启用 DEPTH 模块
+if GetDepend('HAL_DEPTH'):
+    depth_sconscript = os.path.join(cwd, 'DEPTH', 'SConscript')
+    if os.path.exists(depth_sconscript):
+        depth_group = SConscript(depth_sconscript, exports=['RTT_ROOT', 'rtconfig'])
+        if depth_group:
+            group += depth_group
+
+# 检查是否启用 SONAR 模块
+if GetDepend('HAL_SONAR'):
+    sonar_sconscript = os.path.join(cwd, 'SONAR', 'SConscript')
+    if os.path.exists(sonar_sconscript):
+        sonar_group = SConscript(sonar_sconscript, exports=['RTT_ROOT', 'rtconfig'])
+        if sonar_group:
+            group += sonar_group
+
+# 检查是否启用 SENSOR 模块
+if GetDepend('HAL_SENSOR'):
+    sensor_sconscript = os.path.join(cwd, 'SENSOR', 'SConscript')
+    if os.path.exists(sensor_sconscript):
+        sensor_group = SConscript(sensor_sconscript, exports=['RTT_ROOT', 'rtconfig'])
+        if sensor_group:
+            group += sensor_group
+
+
+
+# 检查是否启用 Dronecan 模块
+if GetDepend('HAL_Dronecan'):
+    dronecan_sconscript = os.path.join(cwd, 'Dronecan', 'SConscript')
+    if os.path.exists(dronecan_sconscript):
+        dronecan_group = SConscript(dronecan_sconscript, exports=['RTT_ROOT', 'rtconfig'])
+        if dronecan_group:
+            group += dronecan_group
+
+
+# 检查是否启用 FDcan 模块
+if GetDepend('HAL_FDCAN'):
+    fdcan_sconscript = os.path.join(cwd, 'FDCAN', 'SConscript')
+    if os.path.exists(fdcan_sconscript):
+        fdcan_group = SConscript(fdcan_sconscript, exports=['RTT_ROOT', 'rtconfig'])
+        if fdcan_group:
+            group += fdcan_group
+
+
+Return('group')

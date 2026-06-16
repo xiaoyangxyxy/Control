@@ -1,0 +1,17 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+from building import *
+import os
+
+cwd = GetCurrentDir()
+group = []
+
+dronecan_esc_src = [os.path.join(cwd, 'dronecan_esc.c')]
+group = DefineGroup(
+    'Drivers_MOTOR_DRONECAN_ESC',
+    dronecan_esc_src,
+    depend=[],      # 如果 ESC 模块依赖其他模块，可以在这里写
+    CPPPATH=[cwd]   # 头文件路径
+)
+
+Return('group')

@@ -1,0 +1,22 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+from building import *
+import os
+
+cwd = GetCurrentDir()  # 当前 SConscript 所在目录
+group = []
+
+# 将当前目录加入头文件路径
+common_cpppath = [cwd]
+
+# 添加 systick.c
+systick_src = os.path.join(cwd, 'systick.c')
+if os.path.exists(systick_src):
+    group += DefineGroup(
+        'HAL_Systick',
+        [systick_src],        # 这里使用 systick_src 而不是 dev_imu_src
+        depend=[],            # 没有依赖
+        CPPPATH=common_cpppath
+    )
+
+Return('group')

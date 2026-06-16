@@ -1,0 +1,23 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+from building import *
+import os
+
+cwd = GetCurrentDir()
+group = []
+
+# 1. DroneCAN 主模块，只加 dronecan.c
+dronecan_src = [os.path.join(cwd, 'dronecan.c')]
+group = DefineGroup(
+    'Drivers_DRONECAN',
+    dronecan_src,
+    depend=[],
+    CPPPATH=[cwd]
+)
+
+if GetDepend('MOTOR_DRONECAN_ESC'):
+    dronecan_esc_dir = os.path.join(cwd, 'dronecan_esc')
+    SConscript(os.path.join(dronecan_esc_dir, 'SConscript'))
+
+
+Return('group')

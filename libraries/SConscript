@@ -1,0 +1,17 @@
+# Libraries aggregation entry for SCons/CMake generation
+from building import *
+import os
+
+group = []
+
+# Core third-party stacks migrated from packages/
+group += SConscript(os.path.join('CMSIS-Core', 'SConscript'))
+group += SConscript(os.path.join('CMSIS-DSP', 'SConscript'))
+group += SConscript(os.path.join('STM32H7_CMSIS_Driver', 'SConscript'))
+group += SConscript(os.path.join('STM32H7_HAL_Driver', 'SConscript'))
+
+# BSP driver layer
+group += SConscript(os.path.join('HAL_Drivers', 'SConscript'))
+
+Return('group')
+
